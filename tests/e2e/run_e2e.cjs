@@ -334,6 +334,21 @@ function serve() {
     if (titles.includes('時雨量')) assert(titles.includes('累積雨量'), `no accumulated-rain chart: ${titles}`);
   });
 
+  await check('observation station switch still works after the rain-gauge checkbox re-draws the station card', async () => {
+    if (!(await page.$('#st-rain')) || (await page.$$('#hist-sid option')).length < 2) { console.log('SKIP fewer than two stations near the point'); return; }
+    await page.click('#st-rain');   // the checkbox re-draws the card: its handlers must still be bound
+    await page.waitForTimeout(600);
+    const opts = await page.$$eval('#hist-sid option', (o) => o.map((x) => x.value));
+    assert(opts.length >= 1, 'no station option after the toggle');
+    if (opts.length >= 2) {
+      await page.evaluate(() => { document.querySelector('#hist-out').innerHTML = '<p id="hist-mark">x</p>'; });
+      await page.selectOption('#hist-sid', opts[opts.length - 1]);
+      await page.waitForFunction(() => !document.querySelector('#hist-mark'), null, { timeout: 10000 });
+    }
+    await page.click('#st-rain');   // back to the default
+    await page.waitForTimeout(600);
+  });
+
   await check('search mountain and open spot forecast', async () => {
     await page.click('#sheet-close');
     await page.fill('#q', '玉山');

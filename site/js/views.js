@@ -637,15 +637,17 @@ function historyBlock(stations, selected) {
 function bindHistory(root) {
   const sel = root.querySelector('#hist-sid');
   if (!sel) return;
+  // Everything is looked up inside the observation card itself: the card may be moved out of `root` (patchPanel binds a detached copy).
+  const card = sel.closest('details[data-card="hist"]') || root;
   let range = '24';
-  const run = () => renderHistory(root, sel.value, range);
-  root.querySelectorAll('[data-range]').forEach((b) => b.addEventListener('click', () => {
+  const run = () => renderHistory(card, sel.value, range);
+  card.querySelectorAll('[data-range]').forEach((b) => b.addEventListener('click', () => {
     range = b.dataset.range;
-    root.querySelectorAll('[data-range]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
-    root.querySelector('#hist-custom').hidden = range !== 'custom';
+    card.querySelectorAll('[data-range]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+    card.querySelector('#hist-custom').hidden = range !== 'custom';
     if (range !== 'custom') run();
   }));
-  root.querySelector('#hist-go').addEventListener('click', run);
+  card.querySelector('#hist-go').addEventListener('click', run);
   sel.addEventListener('change', run);
   // The charts load when the section is first opened (or when another station is chosen), not for every panel.
   const sub = sel.closest('details.sub');
