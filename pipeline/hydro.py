@@ -214,9 +214,10 @@ def build(out_dir: Path, log, now: datetime, fetch=get_json) -> dict:
         except Exception as e:  # noqa: BLE001 - one source down must not drop the others
             errors.append(f"{key}: {e}")
             log.warn(f"hydro {key}: {e}")
-    if all(obj[k] is None for k in ("debris", "rivers", "reservoirs")):
-        raise FetchError("; ".join(errors))
     dest = out_dir / "hydro.json"
+    # All sources down at once is usually a transient outage: only fail when there is no previous copy to keep.
+    if all(obj[k] is None for k in ("debris", "rivers", "reservoirs")) and not dest.exists():
+        raise FetchError("; ".join(errors))
     if dest.exists():   # keep the last good copy of a source that failed this time
         prev = json.loads(dest.read_text(encoding="utf-8"))
         for k in ("debris", "rivers", "reservoirs"):

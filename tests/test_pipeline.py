@@ -746,6 +746,14 @@ def test_hydro_parsers(tmp_path):
         return answers[url]
     res = hydro.build(tmp_path, log, datetime(2026, 10, 27, 18, 30, tzinfo=TZ), fetch=flaky)
     assert res["errors"] and json.loads((tmp_path / "hydro.json").read_text(encoding="utf-8"))["debris"] == []   # failed source keeps the last copy
+    def down(url):
+        raise FetchError("down")
+    res = hydro.build(tmp_path, log, datetime(2026, 10, 27, 19, tzinfo=TZ), fetch=down)   # every source down: previous copy is kept
+    assert len(res["errors"]) == 3 and res["rivers"] == 1 and res["reservoirs"] == 1
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    with pytest.raises(FetchError):                                                          # ...but with no previous copy it still fails
+        hydro.build(empty, log, datetime(2026, 10, 27, 19, tzinfo=TZ), fetch=down)
     log.close()
 
 
