@@ -1,7 +1,7 @@
 """Debris-flow alerts (ARDSWC) and river water level / reservoir data (WRA open data) for the map.
 
 Sources (all JSON, no key):
-  * debris-flow alerts: https://246.ardswc.gov.tw/webService/GetAlertData.ashx (an empty list when no alert is in force)
+  * debris-flow alerts: https://ls.ardswc.gov.tw/api/LandSlideAlertOpenData (an empty list when no alert is in force)
   * real-time river water level (73c4c3de…) joined with the river station list (c4acc691…: name, TWD97 position, alert levels)
   * reservoir real-time conditions (2be9044c…: level, storage, inflow, outflow, planned flood release) joined with the daily
     operation table (51023e88…: name, capacity) and placed with the CWA reservoir spots (names match)
@@ -20,7 +20,7 @@ from .fetch import SSL_CTX, USER_AGENT, FetchError
 TZ = ZoneInfo("Asia/Taipei")
 WRA = "https://opendata.wra.gov.tw/api/v2"
 URLS = {
-    "debris": "https://246.ardswc.gov.tw/webService/GetAlertData.ashx",
+    "debris": "https://ls.ardswc.gov.tw/api/LandSlideAlertOpenData",
     "river_level": f"{WRA}/73c4c3de-4045-4765-abeb-89f9f9cd5ff0?format=JSON",
     "river_station": f"{WRA}/c4acc691-7416-40ca-9464-292c0c00da92?format=JSON",
     "reservoir": f"{WRA}/2be9044c-6e44-4856-aad5-dd108c2e6679?format=JSON",

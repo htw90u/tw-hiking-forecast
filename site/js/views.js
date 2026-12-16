@@ -1402,7 +1402,7 @@ export function showSources() {
 <li>模式預報圖層（降雨、風、氣溫、氣壓）：ECMWF IFS 與 AIFS（機器學習模式）開放資料（© ECMWF，CC BY 4.0）、美國國家海洋暨大氣總署 NOAA GFS（公有領域），由本網站處理後顯示，非中央氣象署發布；氣象署 WRF 3 km 與全球模式見上方資料集。</li>
 <li>系集預報（點位面板）：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> 提供的 ECMWF IFS（51 成員）、ECMWF AIFS 與 NCEP GEFS 系集（CC BY 4.0），由您的瀏覽器直接連線取得。</li>
 <li>河川水位、水庫放流：經濟部水利署開放資料（opendata.wra.gov.tw，依政府資料開放授權條款）。</li>
-<li>土石流警戒：農業部水土保持署土石流防災資訊網（246.ardswc.gov.tw）。</li>
+<li>土石流警戒：農業部水土保持署土石流防災資訊網（ls.ardswc.gov.tw）。</li>
 <li>NASA 影像圖層：Imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS)；MODIS Terra 每日真彩色與積雪指數，非中央氣象署資料。</li>
 <li>陣風預報：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> 數值模式（CC BY 4.0），非中央氣象署發布；體感溫度：氣象署預報值，測站體感為依溫度、濕度、風速以氣象署公式估算（含山頭海拔估算：Copernicus DEM 90 m 地形模型）。</li>
 <li>山頭（非氣象署登山預報點）：© OpenStreetMap contributors，依開放資料庫授權（ODbL 1.0）使用，每週更新；點選時顯示鄰近鄉鎮預報。</li>
